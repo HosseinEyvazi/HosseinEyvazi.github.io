@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-fa: "Vazirmatn", system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #07090D;
+  --color-surface: #0E1219;
+  --color-surface-elevated: #141A24;
+  --color-hairline: #1E2634;
+  --color-hairline-strong: #2B3547;
+  --color-ink: #E6ECF5;
+  --color-ink-muted: #98A4B8;
+  --color-ink-subtle: #68758A;
+  --color-accent: #E5A93C;
+  --color-accent-hover: #F0BC5E;
+  --color-cluster-blue: #5C8AE6;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #07090D;
+  --surface: #0E1219;
+  --surface-elevated: #141A24;
+  --border: #1E2634;
+  --primary: #E5A93C;
+  --accent: #5C8AE6;
+}
+
+html {
+  background-color: var(--background);
+  color: #E6ECF5;
+  font-family: var(--font-sans);
+  scroll-padding-top: 5.5rem;
+}
+
+html[lang="fa"] {
+  font-family: var(--font-fa);
+}
+
+html[lang="fa"] .font-display,
+html[lang="fa"] .font-serif {
+  font-family: var(--font-fa);
+  letter-spacing: 0 !important;
+}
+
+html[lang="en"] body {
+  letter-spacing: 0.008em;
+}
+
+.text-balance-heading {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp focus outlines for WCAG AA keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #E5A93C;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,11 +1,26 @@
-<div align="center">
+# Hossein Eyvazi — Personal Resume & Research Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Bilingual (English / Persian) personal portfolio and academic CV site built with React, TypeScript, Tailwind CSS, and a lightweight, mobile-friendly Three.js spatial clustering centerpiece.
 
-  <h1>Built with AI Studio</h2>
+## Deploy to `HosseinEyvazi.github.io`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Create a public GitHub repository named **`HosseinEyvazi.github.io`**.
+2. Push this project to the `main` branch:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial portfolio release"
+   git branch -M main
+   git remote add origin https://github.com/HosseinEyvazi/HosseinEyvazi.github.io.git
+   git push -u origin main
+   ```
+3. In GitHub, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` builds and publishes the site automatically to `https://HosseinEyvazi.github.io`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+npm run build
+```
