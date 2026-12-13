@@ -7,6 +7,7 @@ import {
   ProjectItem,
   UI_COPY,
 } from '../data/resumeData';
+import { TiltCard } from './TiltCard';
 
 interface ProjectsSectionProps {
   locale: Locale;
@@ -79,66 +80,70 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* Asymmetric editorial Bento grid — single-level elevation, zero pill sandwiches */}
+        {/* Asymmetric editorial Bento grid with subtle 3D parallax tilt + sheen */}
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-6">
           {filtered.map((project, idx) => {
             const isWide = filter === 'all' && idx < 2;
             const spanClass = isWide ? 'md:col-span-3' : 'md:col-span-2';
             return (
-              <article
+              <TiltCard
                 key={project.id}
-                className={`${spanClass} group flex flex-col justify-between rounded-2xl border border-[#1E2634] bg-[#0E1219] p-6 transition-colors hover:border-[#2B3547]`}
+                maxTilt={7}
+                sheenOpacity={0.2}
+                className={`${spanClass} rounded-2xl`}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3 text-xs text-[#98A4B8]">
-                    <span className="truncate">{project.subtitle[locale]}</span>
-                    <span className="font-mono text-[#68758A] shrink-0 tabular-nums">
-                      {project.year}
-                    </span>
-                  </div>
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-[#1E2634] bg-[#0E1219] p-6 transition-colors hover:border-[#2B3547]">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 text-xs text-[#98A4B8]">
+                      <span className="truncate">{project.subtitle[locale]}</span>
+                      <span className="font-mono text-[#68758A] shrink-0 tabular-nums">
+                        {project.year}
+                      </span>
+                    </div>
 
-                  <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-[#E6ECF5] sm:text-xl">
-                    {project.title[locale]}
-                  </h3>
+                    <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-[#E6ECF5] sm:text-xl">
+                      {project.title[locale]}
+                    </h3>
 
-                  {project.metric && (
-                    <p className="mt-2 text-xs font-medium text-[#E5A93C]">
-                      {project.metric[locale]}
+                    {project.metric && (
+                      <p className="mt-2 text-xs font-medium text-[#E5A93C]">
+                        {project.metric[locale]}
+                      </p>
+                    )}
+
+                    <p className="mt-3 text-sm leading-relaxed text-[#98A4B8]">
+                      {project.summary[locale]}
                     </p>
-                  )}
-
-                  <p className="mt-3 text-sm leading-relaxed text-[#98A4B8]">
-                    {project.summary[locale]}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-[#1E2634] pt-4">
-                  {/* Unboxed typographic stack metadata */}
-                  <p dir="ltr" className="font-mono text-[11px] leading-relaxed text-[#68758A]">
-                    {project.technologies.join(' · ')}
-                  </p>
-
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="text-xs font-semibold text-[#E6ECF5] underline-offset-4 transition-colors hover:text-[#E5A93C] hover:underline whitespace-nowrap"
-                    >
-                      {UI_COPY.actions.inspectProject[locale]}
-                    </button>
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#98A4B8] transition-colors hover:text-[#E6ECF5] whitespace-nowrap"
-                    >
-                      <span>{project.repoName ?? 'GitHub'}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
                   </div>
-                </div>
-              </article>
+
+                  <div className="mt-6 border-t border-[#1E2634] pt-4">
+                    {/* Unboxed typographic stack metadata */}
+                    <p dir="ltr" className="font-mono text-[11px] leading-relaxed text-[#68758A]">
+                      {project.technologies.join(' · ')}
+                    </p>
+
+                    <div className="mt-4 flex items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="text-xs font-semibold text-[#E6ECF5] underline-offset-4 transition-colors hover:text-[#E5A93C] hover:underline whitespace-nowrap"
+                      >
+                        {UI_COPY.actions.inspectProject[locale]}
+                      </button>
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#98A4B8] transition-colors hover:text-[#E6ECF5] whitespace-nowrap"
+                      >
+                        <span>{project.repoName ?? 'GitHub'}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </TiltCard>
             );
           })}
         </div>

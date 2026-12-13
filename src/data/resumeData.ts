@@ -104,16 +104,20 @@ export const PROFILE = {
   githubHandle: 'HosseinEyvazi',
   githubUrl: 'https://github.com/HosseinEyvazi',
   heroKicker: {
-    en: 'MSc Data Mining · Tarbiat Modares University · Neor',
-    fa: 'کارشناسی ارشد داده‌کاوی · دانشگاه تربیت مدرس · نئور',
+    en: 'Data Scientist at Neor · MSc Data Mining, Tarbiat Modares University',
+    fa: 'دانشمند داده در نئور · کارشناسی ارشد داده‌کاوی، دانشگاه تربیت مدرس',
   },
   heroHeadline: {
-    en: 'Density-aware clustering, RAG systems, and applied AI.',
-    fa: 'خوشه‌بندی مبتنی بر چگالی، سامانه‌های RAG و هوش مصنوعی کاربردی.',
+    en: 'Hossein Eyvazi',
+    fa: 'حسین عیوضی',
+  },
+  heroSubtitle: {
+    en: 'Data Scientist & Published AI Researcher',
+    fa: 'دانشمند داده و پژوهشگر هوش مصنوعی',
   },
   heroSummary: {
-    en: 'Published Data Scientist and MSc graduate in Data Mining spanning the full AI/ML spectrum—from Voronoi-guided evolutionary clustering selected as top paper at MLKD 2024 to production RAG pipelines, Computer Vision, Speech AI, and seven open-source educational repositories.',
-    fa: 'دانشمند داده و فارغ‌التحصیل کارشناسی ارشد داده‌کاوی با تمرکز بر پژوهش و پیاده‌سازی سامانه‌های هوش مصنوعی؛ از توسعه الگوریتم خوشه‌بندی MOGA-DBSCAN (مقاله برتر کنفرانس MLKD 2024) تا طراحی خطوط لوله RAG، بینایی ماشین، هوش صوتی و انتشار ۷ مخزن آموزشی متن‌باز.',
+    en: 'I research density-based clustering algorithms and build production machine learning systems—from evolutionary optimization (MLKD 2024 Top Paper) to RAG pipelines, computer vision, speech AI, and seven open-source ML repositories.',
+    fa: 'در حوزه الگوریتم‌های خوشه‌بندی مبتنی بر چگالی پژوهش می‌کنم و سامانه‌های عملیاتی یادگیری ماشین می‌سازم؛ از بهینه‌سازی تکاملی (مقاله برتر MLKD 2024) تا خطوط لوله RAG، بینایی ماشین، هوش صوتی و هفت مخزن متن‌باز آموزشی.',
   },
 };
 
@@ -849,17 +853,6 @@ export const UI_COPY = {
     downloadCvPdf: { en: 'Download CV (PDF)', fa: 'دانلود فایل رزومه (PDF)' },
     viewGithub: { en: 'GitHub Profile', fa: 'صفحه گیتهاب' },
     getInTouch: { en: 'Contact', fa: 'ارتباط مستقیم' },
-    sceneTitle: { en: 'Spatial Clustering Manifold', fa: 'مدل فضایی خوشه‌بندی' },
-    modes: {
-      dbscan: { en: 'MOGA-DBSCAN', fa: 'MOGA-DBSCAN' },
-      voronoi: { en: 'Voronoi Lattice', fa: 'شبکه ورونوی' },
-      hyemst: { en: 'HyEMST Graph', fa: 'گراف HyEMST' },
-    },
-    pause: { en: 'Pause', fa: 'توقف' },
-    play: { en: 'Play', fa: 'پخش' },
-    hideControls: { en: 'Hide controls', fa: 'بستن کنترل‌ها' },
-    showControls: { en: '3D Controls', fa: 'کنترل سه‌بعدی' },
-    dragHint: { en: 'Drag to orbit', fa: 'برای چرخش بکشید' },
   },
   sections: {
     publicationsIndex: { en: '01. Publications & Research', fa: '۰۱. مقالات و دستاوردهای پژوهشی' },

@@ -1,6 +1,6 @@
 # Hossein Eyvazi — Personal Resume & Research Portfolio
 
-Bilingual (English / Persian) personal portfolio and academic CV site built with React, TypeScript, Tailwind CSS, and a lightweight, mobile-friendly Three.js spatial clustering centerpiece.
+Bilingual (English / Persian) personal portfolio and academic CV site built with React, TypeScript, and Tailwind CSS.
 
 ## Deploy to `HosseinEyvazi.github.io`
 
