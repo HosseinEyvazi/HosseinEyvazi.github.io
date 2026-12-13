@@ -82,7 +82,7 @@ export interface SkillGroup {
 
 export const CV_PDF_URL = './assets/aistudio/CV_Eyvazi___2026__4__be765751.pdf';
 export const CV_DOWNLOAD_FILENAME = 'Hossein_Eyvazi_CV_2026.pdf';
-export const PORTRAIT_URL = './src/assets/images/hossein_eyvazi_portrait_1797146372777.jpg';
+export const PORTRAIT_URL = './assets/aistudio/image_c6153a50.png';
 
 export const PROFILE = {
   name: {
@@ -97,12 +97,17 @@ export const PROFILE = {
     en: 'Tehran, Iran',
     fa: 'تهران، ایران',
   },
+  militaryService: {
+    en: 'Military Service: Completed',
+    fa: 'وضعیت خدمت سربازی: پایان خدمت',
+  },
   birthYear: '1998',
   email: 'hossein.eyvazi98@gmail.com',
   academicEmail: 'eyvazi_hoseyn@modares.ac.ir',
   phone: '+98 918 677 4942',
   githubHandle: 'HosseinEyvazi',
   githubUrl: 'https://github.com/HosseinEyvazi',
+  scholarUrl: 'https://scholar.google.com/citations?user=LX31xwcAAAAJ&hl=en',
   heroKicker: {
     en: 'Data Scientist at Neor · MSc Data Mining, Tarbiat Modares University',
     fa: 'دانشمند داده در نئور · کارشناسی ارشد داده‌کاوی، دانشگاه تربیت مدرس',
@@ -116,8 +121,8 @@ export const PROFILE = {
     fa: 'دانشمند داده و پژوهشگر هوش مصنوعی',
   },
   heroSummary: {
-    en: 'I research density-based clustering algorithms and build production machine learning systems—from evolutionary optimization (MLKD 2024 Top Paper) to RAG pipelines, computer vision, speech AI, and seven open-source ML repositories.',
-    fa: 'در حوزه الگوریتم‌های خوشه‌بندی مبتنی بر چگالی پژوهش می‌کنم و سامانه‌های عملیاتی یادگیری ماشین می‌سازم؛ از بهینه‌سازی تکاملی (مقاله برتر MLKD 2024) تا خطوط لوله RAG، بینایی ماشین، هوش صوتی و هفت مخزن متن‌باز آموزشی.',
+    en: 'Data Scientist and AI researcher building production machine learning systems, RAG workflows, and scalable data pipelines—paired with peer-reviewed research across clustering, optimization, computer vision, and speech AI.',
+    fa: 'دانشمند داده و پژوهشگر هوش مصنوعی با تمرکز بر طراحی سامانه‌های عملیاتی یادگیری ماشین، خطوط لوله RAG و مهندسی داده؛ همراه با پژوهش‌های علمی منتشرشده در حوزه‌های یادگیری ماشین، بهینه‌سازی، بینایی ماشین و هوش صوتی.',
   },
 };
 
@@ -596,6 +601,29 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: 'iust-siml-lab',
+    organization: {
+      en: 'Iran University of Science and Technology (IUST) — SIML Lab',
+      fa: 'دانشگاه علم و صنعت ایران — آزمایشگاه SIML Lab',
+    },
+    role: { en: 'Laboratory Assistant', fa: 'دستیار آزمایشگاه پژوهشی (Lab Assistant)' },
+    period: { en: 'Nov 2026 – Present', fa: 'آبان ۱۴۰۵ – تاکنون' },
+    location: { en: 'Tehran, Iran', fa: 'تهران، ایران' },
+    category: 'academic',
+    bullets: {
+      en: [
+        'Collaborate on machine learning and data mining research projects within the SIML Lab at Iran University of Science and Technology.',
+        'Support experimental design, Python-based model prototyping, and benchmark evaluation alongside faculty and graduate researchers.',
+        'Contribute to reproducible codebases, technical documentation, and peer-reviewed research preparation.',
+      ],
+      fa: [
+        'همکاری در پروژه‌های پژوهشی یادگیری ماشین و داده‌کاوی در آزمایشگاه SIML Lab دانشگاه علم و صنعت ایران.',
+        'مشارکت در طراحی آزمایش‌ها، پیاده‌سازی مدل‌ها با پایتون و ارزیابی معیارها در کنار اساتید و پژوهشگران آزمایشگاه.',
+        'مشارکت در توسعه کدهای تکرارپذیر، مستندسازی فنی و آماده‌سازی مقالات علمی.',
+      ],
+    },
+  },
+  {
     id: 'neor',
     organization: { en: 'Neor', fa: 'نئور (Neor)' },
     role: { en: 'Data Scientist', fa: 'دانشمند داده (Data Scientist)' },
@@ -645,14 +673,14 @@ export const EXPERIENCES: ExperienceItem[] = [
       fa: 'دانشگاه تربیت مدرس',
     },
     role: { en: 'Laboratory Assistant', fa: 'دستیار آزمایشگاه پژوهشی' },
-    period: { en: 'Oct 2024 – Present', fa: 'مهر ۱۴۰۳ – تاکنون' },
+    period: { en: 'Oct 2024 – Oct 2025', fa: 'مهر ۱۴۰۳ – مهر ۱۴۰۴' },
     location: { en: 'Tehran, Iran', fa: 'تهران، ایران' },
     category: 'academic',
     bullets: {
       en: [
-        'Conduct graduate-level research in data mining and machine learning focused on clustering algorithms, predictive modeling, and high-dimensional analysis.',
-        'Perform statistical modeling and experimentation with Pandas, NumPy, and Scikit-learn alongside faculty and researchers.',
-        'Co-author peer-reviewed research papers, technical reports, and academic documentation.',
+        'Conducted graduate-level research in data mining and machine learning focused on clustering algorithms, predictive modeling, and high-dimensional analysis.',
+        'Performed statistical modeling and experimentation with Pandas, NumPy, and Scikit-learn alongside faculty and researchers.',
+        'Co-authored peer-reviewed research papers, technical reports, and academic documentation.',
       ],
       fa: [
         'انجام پژوهش در حوزه داده‌کاوی و یادگیری ماشین با تمرکز بر الگوریتم‌های خوشه‌بندی، مدل‌سازی پیش‌بین و داده‌های با ابعاد بالا.',
@@ -668,14 +696,14 @@ export const EXPERIENCES: ExperienceItem[] = [
       fa: 'دانشگاه تربیت مدرس',
     },
     role: { en: 'Teaching Assistant', fa: 'دستیار آموزشی (TA)' },
-    period: { en: 'Sep 2024 – Present', fa: 'شهریور ۱۴۰۳ – تاکنون' },
+    period: { en: 'Sep 2024 – Sep 2025', fa: 'شهریور ۱۴۰۳ – شهریور ۱۴۰۴' },
     location: { en: 'Tehran, Iran', fa: 'تهران، ایران' },
     category: 'academic',
     bullets: {
       en: [
-        'Assist faculty in delivering lectures and seminars in Data Mining and Machine Learning.',
-        'Lead practical laboratory sessions implementing ML algorithms and debugging Python workflows.',
-        'Design and grade technical assignments while mentoring students during office hours.',
+        'Assisted faculty in delivering lectures and seminars in Data Mining and Machine Learning.',
+        'Led practical laboratory sessions implementing ML algorithms and debugging Python workflows.',
+        'Designed and graded technical assignments while mentoring students during office hours.',
       ],
       fa: [
         'همکاری با اساتید در برگزاری کلاس‌ها و سمینارهای تخصصی داده‌کاوی و یادگیری ماشین.',
@@ -747,12 +775,8 @@ export const EDUCATION: EducationItem[] = [
     period: '2018–2022',
     location: { en: 'Mahallat, Iran', fa: 'محلات، ایران' },
     notes: {
-      en: [
-        'Built strong foundations in algorithms, discrete mathematics, statistical computation, and software engineering.',
-      ],
-      fa: [
-        'کسب پایه قوی در الگوریتم‌ها، ریاضیات گسسته، محاسبات آماری و مهندسی نرم‌افزار.',
-      ],
+      en: ['1st ranked student'],
+      fa: ['دانشجوی رتبه اول'],
     },
   },
 ];
@@ -851,27 +875,28 @@ export const UI_COPY = {
   },
   hero: {
     downloadCvPdf: { en: 'Download CV (PDF)', fa: 'دانلود فایل رزومه (PDF)' },
-    viewGithub: { en: 'GitHub Profile', fa: 'صفحه گیتهاب' },
+    viewGithub: { en: 'GitHub', fa: 'گیتهاب' },
+    viewScholar: { en: 'Google Scholar', fa: 'گوگل اسکالر' },
     getInTouch: { en: 'Contact', fa: 'ارتباط مستقیم' },
   },
   sections: {
     publicationsIndex: { en: '01. Publications & Research', fa: '۰۱. مقالات و دستاوردهای پژوهشی' },
     publicationsDesc: {
-      en: 'Peer-reviewed journal articles, international conference papers, and preprints focused on density-aware clustering, evolutionary optimization, and machine learning.',
-      fa: 'مقالات منتشرشده در ژورنال‌های علمی، کنفرانس‌های بین‌المللی و پیش‌انتشارها با تمرکز بر خوشه‌بندی مبتنی بر چگالی، بهینه‌سازی تکاملی و یادگیری ماشین.',
+      en: 'Peer-reviewed journal articles, international conference papers, and preprints across machine learning, clustering, evolutionary optimization, and applied AI.',
+      fa: 'مقالات منتشرشده در ژورنال‌های علمی، کنفرانس‌های بین‌المللی و پیش‌انتشارها در حوزه‌های یادگیری ماشین، خوشه‌بندی، بهینه‌سازی تکاملی و هوش مصنوعی کاربردی.',
     },
     projectsIndex: { en: '02. Selected Projects & Open Source', fa: '۰۲. پروژه‌های شاخص و مخازن متن‌باز' },
     projectsDesc: {
       en: 'Applied AI engineering across clustering research, computer vision, NLP, speech AI, production FastAPI deployment, and seven open-source educational booklets.',
       fa: 'پروژه‌های کاربردی هوش مصنوعی در خوشه‌بندی، بینایی ماشین، پردازش زبان طبیعی، هوش صوتی، استقرار مدل با FastAPI و هفت مخزن آموزشی متن‌باز.',
     },
-    experienceIndex: { en: '03. Experience, Service & Education', fa: '۰۳. سوابق شغلی، داوری علمی و تحصیلات' },
+    experienceIndex: { en: '02. Experience, Service & Education', fa: '۰۲. سوابق شغلی، داوری علمی و تحصیلات' },
     experienceDesc: {
       en: 'Industry data science, RAG & data engineering, academic research and teaching at Tarbiat Modares University, and peer review for IJECE.',
       fa: 'تجربه صنعتی در علم داده و سامانه‌های RAG، پژوهش و تدریس در دانشگاه تربیت مدرس و داوری علمی در مجله IJECE.',
     },
-    skillsIndex: { en: '04. Technical Stack & Credentials', fa: '۰۴. مهارت‌های فنی، گواهی‌نامه و زبان‌ها' },
-    contactIndex: { en: '05. Contact & Deployment', fa: '۰۵. راه‌های ارتباطی' },
+    skillsIndex: { en: '03. Technical Stack & Credentials', fa: '۰۳. مهارت‌های فنی، گواهی‌نامه و زبان‌ها' },
+    contactIndex: { en: '04. Contact & Deployment', fa: '۰۴. راه‌های ارتباطی' },
     contactHeading: {
       en: 'Open to AI research collaborations and high-impact data science roles.',
       fa: 'آماده همکاری در پژوهش‌های هوش مصنوعی و موقعیت‌های تخصصی علم داده.',
@@ -900,6 +925,8 @@ export const UI_COPY = {
     verifyCertificate: { en: 'Verify credential', fa: 'استعلام گواهی‌نامه' },
     copy: { en: 'Copy', fa: 'کپی' },
     careerColumn: { en: 'Career & Academic Service', fa: 'سوابق شغلی و داوری علمی' },
+    industryColumn: { en: 'Industry Experience', fa: 'سوابق شغلی (غیرآکادمیک)' },
+    academicColumn: { en: 'Academic & Research Experience', fa: 'سوابق آکادمیک و پژوهشی' },
     educationColumn: { en: 'Education', fa: 'تحصیلات دانشگاهی' },
     thesisLabel: { en: 'MSc Thesis', fa: 'عنوان پایان‌نامه ارشد' },
     certificatesLabel: { en: 'Certificate', fa: 'گواهی‌نامه' },

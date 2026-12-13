@@ -1,40 +1,77 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-fa: "Vazirmatn", system-ui, -apple-system, sans-serif;
 
-  --color-canvas: #07090D;
-  --color-surface: #0E1219;
-  --color-surface-elevated: #141A24;
-  --color-hairline: #1E2634;
-  --color-hairline-strong: #2B3547;
-  --color-ink: #E6ECF5;
-  --color-ink-muted: #98A4B8;
-  --color-ink-subtle: #68758A;
-  --color-accent: #E5A93C;
-  --color-accent-hover: #F0BC5E;
-  --color-cluster-blue: #5C8AE6;
+  --color-canvas: var(--bg-canvas);
+  --color-footer: var(--bg-footer);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-surface-active: var(--bg-active);
+  --color-code: var(--bg-code);
+  --color-hairline: var(--border-subtle);
+  --color-hairline-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-body: var(--text-body);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-accent: var(--accent-main);
+  --color-accent-hover: var(--accent-strong);
+  --color-accent-ink: var(--accent-on);
+  --color-cluster-blue: var(--blue-main);
 }
 
-:root {
+:root,
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #07090D;
-  --surface: #0E1219;
-  --surface-elevated: #141A24;
-  --border: #1E2634;
-  --primary: #E5A93C;
-  --accent: #5C8AE6;
+  --bg-canvas: #07090D;
+  --bg-footer: #090C12;
+  --bg-surface: #0E1219;
+  --bg-surface-hover: #141A24;
+  --bg-active: #1A2230;
+  --bg-code: #07090D;
+  --border-subtle: #1E2634;
+  --border-strong: #2B3547;
+  --text-primary: #E6ECF5;
+  --text-body: #C7D2E4;
+  --text-muted: #98A4B8;
+  --text-subtle: #68758A;
+  --accent-main: #E5A93C;
+  --accent-strong: #F0BC5E;
+  --accent-on: #07090D;
+  --blue-main: #5C8AE6;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F7F8FA;
+  --bg-footer: #EEF1F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F1F4F9;
+  --bg-active: #E4E9F2;
+  --bg-code: #F1F4F9;
+  --border-subtle: #DCE2EC;
+  --border-strong: #C2CDDD;
+  --text-primary: #0F1724;
+  --text-body: #2C3A50;
+  --text-muted: #52627A;
+  --text-subtle: #687890;
+  --accent-main: #B87A14;
+  --accent-strong: #9B640C;
+  --accent-on: #FFFFFF;
+  --blue-main: #2E67CC;
 }
 
 html {
-  background-color: var(--background);
-  color: #E6ECF5;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   scroll-padding-top: 5.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 html[lang="fa"] {
@@ -57,6 +94,44 @@ html[lang="en"] body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes hero-name-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-underline-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-word {
+  display: inline-block;
+  opacity: 0;
+  animation: hero-name-reveal 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-hero-underline {
+  opacity: 0;
+  transform: scaleX(0);
+  animation: hero-underline-draw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+  will-change: transform, opacity;
 }
 
 /* Crisp focus outlines for WCAG AA keyboard accessibility */

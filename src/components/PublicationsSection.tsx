@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Copy } from 'lucide-react';
 import {
   Locale,
+  PROFILE,
   PUBLICATIONS,
   PublicationType,
   UI_COPY,
@@ -16,7 +17,7 @@ type FilterKey = 'all' | PublicationType;
 
 export function PublicationsSection({ locale, onNotify }: PublicationsSectionProps) {
   const [filter, setFilter] = useState<FilterKey>('all');
-  const [expandedId, setExpandedId] = useState<string | null>('moga-dbscan-mlkd-2024');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const counts = {
@@ -50,27 +51,40 @@ export function PublicationsSection({ locale, onNotify }: PublicationsSectionPro
   };
 
   const typeLabel = (type: PublicationType) => {
-    if (type === 'journal') return locale === 'en' ? 'Journal Article' : 'مقاله ژورنالی';
-    if (type === 'conference') return locale === 'en' ? 'Conference Paper' : 'مقاله کنفرانسی';
+    if (type === 'journal') return locale === 'en' ? 'Journal' : 'ژورنال';
+    if (type === 'conference') return locale === 'en' ? 'Conference' : 'کنفرانس';
     return locale === 'en' ? 'Preprint' : 'پیش‌انتشار';
   };
 
   return (
-    <section id="publications" className="border-t border-[#1E2634] py-20 lg:py-24">
+    <section id="publications" className="border-t border-hairline py-16 lg:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-[#E6ECF5] sm:text-3xl text-balance-heading">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl text-balance-heading">
               {UI_COPY.sections.publicationsIndex[locale]}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#98A4B8] sm:text-base">
-              {UI_COPY.sections.publicationsDesc[locale]}
-            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-subtle">
+              <p>
+                {locale === 'fa'
+                  ? 'برای مشاهده چکیده و استناد BibTeX روی هر مقاله کلیک کنید.'
+                  : 'Select any paper to expand its abstract and BibTeX citation.'}
+              </p>
+              <span aria-hidden="true">·</span>
+              <a
+                href={PROFILE.scholarUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-hover whitespace-nowrap"
+              >
+                <span>{UI_COPY.hero.viewScholar[locale]}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          {/* Interactive segmented filter tabs */}
           <div
-            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#1E2634] bg-[#0E1219] p-1"
+            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-hairline bg-surface p-1"
             role="tablist"
             aria-label="Filter publications"
           >
@@ -82,11 +96,14 @@ export function PublicationsSection({ locale, onNotify }: PublicationsSectionPro
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
+                  onClick={() => {
+                    setFilter(tab.id);
+                    setExpandedId(null);
+                  }}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
                     active
-                      ? 'bg-[#1A2230] text-[#E6ECF5]'
-                      : 'text-[#98A4B8] hover:text-[#E6ECF5]'
+                      ? 'bg-surface-active text-ink'
+                      : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   {tab.label} ({tab.count})
@@ -96,111 +113,111 @@ export function PublicationsSection({ locale, onNotify }: PublicationsSectionPro
           </div>
         </div>
 
-        {/* Scholarly monograph list separated by crisp hairlines */}
-        <ol className="mt-10 divide-y divide-[#1E2634] border-y border-[#1E2634]">
+        {/* Clean click-to-expand publication rows — all collapsed by default */}
+        <ol className="mt-8 divide-y divide-hairline border-y border-hairline">
           {filtered.map((pub) => {
             const isExpanded = expandedId === pub.id;
             const isCopied = copiedId === pub.id;
+
             return (
-              <li key={pub.id} className="py-6 transition-colors hover:bg-[#0E1219]/50 sm:px-3">
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-                  {/* Editorial index + date */}
-                  <div className="flex items-baseline gap-3 lg:col-span-2 lg:flex-col lg:gap-1">
-                    <span className="font-mono text-xs text-[#68758A] tabular-nums">
+              <li key={pub.id} className="transition-colors hover:bg-surface-hover/70">
+                <button
+                  type="button"
+                  onClick={() => setExpandedId(isExpanded ? null : pub.id)}
+                  aria-expanded={isExpanded}
+                  className="flex w-full items-start justify-between gap-4 px-2 py-4 text-start sm:px-3 sm:py-5"
+                >
+                  <div className="flex min-w-0 flex-1 items-baseline gap-4">
+                    <span className="hidden font-mono text-xs text-ink-subtle sm:inline tabular-nums shrink-0">
                       {pub.number}
                     </span>
-                    <span className="text-xs font-medium text-[#98A4B8] tabular-nums">
-                      {pub.date[locale]}
-                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <h3
+                        dir="ltr"
+                        className={`font-serif text-base font-medium leading-snug text-ink sm:text-lg ${
+                          locale === 'fa' ? 'text-right' : 'text-left'
+                        }`}
+                      >
+                        {pub.title}
+                      </h3>
+
+                      {/* Concise 1-line balanced metadata */}
+                      <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-muted">
+                        <span>{typeLabel(pub.type)}</span>
+                        <span aria-hidden="true">·</span>
+                        <span dir="ltr" className="truncate max-w-full">
+                          {pub.venue}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums text-ink-subtle">{pub.year}</span>
+                        {pub.highlight && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-medium text-accent">
+                              {pub.highlight[locale]}
+                            </span>
+                          </>
+                        )}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Title, authors, venue & expandable research note */}
-                  <div className="lg:col-span-7">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#98A4B8]">
-                      <span>{typeLabel(pub.type)}</span>
-                      <span aria-hidden="true">·</span>
-                      <span dir="ltr">{pub.authors}</span>
-                      {pub.highlight && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-medium text-[#E5A93C]">
-                            {pub.highlight[locale]}
-                          </span>
-                        </>
-                      )}
-                    </div>
+                  <ChevronDown
+                    className={`mt-1 h-4 w-4 shrink-0 text-ink-subtle transition-transform duration-200 ${
+                      isExpanded ? 'rotate-180 text-accent' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
 
-                    <h3
-                      dir="ltr"
-                      className={`mt-2 font-serif text-lg font-medium leading-snug text-[#E6ECF5] sm:text-[1.2rem] ${
-                        locale === 'fa' ? 'text-right' : 'text-left'
-                      }`}
-                    >
-                      {pub.title}
-                    </h3>
-
-                    <p className="mt-1.5 text-sm text-[#98A4B8]">
-                      <span dir="ltr">{pub.venue}</span>
-                      {pub.venueLocation && (
-                        <>
+                {isExpanded && (
+                  <div className="px-2 pb-5 pt-1 sm:px-10">
+                    <div className="rounded-xl border border-hairline bg-surface p-4 sm:p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-xs text-ink-muted">
+                          <span dir="ltr">{pub.authors}</span>
                           <span className="mx-1.5" aria-hidden="true">
                             ·
                           </span>
-                          <span>{pub.venueLocation[locale]}</span>
-                        </>
-                      )}
-                    </p>
-
-                    {isExpanded && (
-                      <div className="mt-4 rounded-xl border border-[#1E2634] bg-[#0E1219] p-4">
-                        <p className="text-sm leading-relaxed text-[#C7D2E4]">
-                          {pub.summary[locale]}
+                          <span>{pub.date[locale]}</span>
+                          {pub.venueLocation && (
+                            <>
+                              <span className="mx-1.5" aria-hidden="true">
+                                ·
+                              </span>
+                              <span>{pub.venueLocation[locale]}</span>
+                            </>
+                          )}
                         </p>
-                        <pre
-                          dir="ltr"
-                          className="mt-3 overflow-x-auto rounded-lg bg-[#07090D] p-3 font-mono text-[11px] leading-relaxed text-[#98A4B8]"
+
+                        <button
+                          type="button"
+                          onClick={() => handleCopyBibtex(pub.id, pub.bibtex)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-code px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:border-accent/50 whitespace-nowrap shrink-0"
                         >
-                          <code>{pub.bibtex}</code>
-                        </pre>
+                          {isCopied ? (
+                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                          <span>{UI_COPY.actions.copyBibtex[locale]}</span>
+                        </button>
                       </div>
-                    )}
-                  </div>
 
-                  {/* Interactive controls */}
-                  <div className="flex flex-wrap items-center gap-2 lg:col-span-3 lg:justify-end">
-                    <button
-                      type="button"
-                      onClick={() => setExpandedId(isExpanded ? null : pub.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E2634] px-3 py-1.5 text-xs font-medium text-[#C7D2E4] transition-colors hover:border-[#2B3547] hover:bg-[#141A24] hover:text-[#E6ECF5] whitespace-nowrap shrink-0"
-                      aria-expanded={isExpanded}
-                    >
-                      {isExpanded ? (
-                        <>
-                          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{UI_COPY.actions.hideDetails[locale]}</span>
-                        </>
-                      ) : (
-                        <>
-                          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{UI_COPY.actions.details[locale]}</span>
-                        </>
-                      )}
-                    </button>
+                      <p className="mt-3 text-sm leading-relaxed text-ink-body">
+                        {pub.summary[locale]}
+                      </p>
 
-                    <button
-                      type="button"
-                      onClick={() => handleCopyBibtex(pub.id, pub.bibtex)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E2634] bg-[#0E1219] px-3 py-1.5 text-xs font-medium text-[#E5A93C] transition-colors hover:border-[#E5A93C]/50 hover:bg-[#141A24] whitespace-nowrap shrink-0"
-                    >
-                      {isCopied ? (
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                      <span>{UI_COPY.actions.copyBibtex[locale]}</span>
-                    </button>
+                      <pre
+                        dir="ltr"
+                        className="mt-4 overflow-x-auto rounded-lg bg-code p-3 font-mono text-[11px] leading-relaxed text-ink-muted"
+                      >
+                        <code>{pub.bibtex}</code>
+                      </pre>
+                    </div>
                   </div>
-                </div>
+                )}
               </li>
             );
           })}

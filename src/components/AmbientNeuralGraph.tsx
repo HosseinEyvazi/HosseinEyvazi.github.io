@@ -20,9 +20,18 @@ function seededRandom(seed: number): () => number {
   };
 }
 
-export function AmbientNeuralGraph() {
+interface AmbientNeuralGraphProps {
+  theme: 'dark' | 'light';
+}
+
+export function AmbientNeuralGraph({ theme }: AmbientNeuralGraphProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef<'dark' | 'light'>(theme);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -33,25 +42,25 @@ export function AmbientNeuralGraph() {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isNarrow = window.innerWidth < 768;
-    const nodeCount = isNarrow ? 30 : 54;
+    const nodeCount = isNarrow ? 22 : 36;
     const rand = seededRandom(1998);
 
     const nodes: Node3D[] = Array.from({ length: nodeCount }, (_, idx) => {
       const tone: Node3D['tone'] =
         idx % 5 === 0 ? 'amber' : idx % 2 === 0 ? 'blue' : 'slate';
       return {
-        x: (rand() - 0.5) * 2.4,
-        y: (rand() - 0.5) * 1.4,
-        z: (rand() - 0.5) * 1.6,
-        vx: (rand() - 0.5) * 0.08,
-        vy: (rand() - 0.5) * 0.055,
-        vz: (rand() - 0.5) * 0.065,
-        radius: tone === 'amber' ? 3.2 : tone === 'blue' ? 2.5 : 2.0,
+        x: (rand() - 0.5) * 2.2,
+        y: (rand() - 0.5) * 1.25,
+        z: (rand() - 0.5) * 1.4,
+        vx: (rand() - 0.5) * 0.036,
+        vy: (rand() - 0.5) * 0.026,
+        vz: (rand() - 0.5) * 0.028,
+        radius: tone === 'amber' ? 2.8 : tone === 'blue' ? 2.3 : 1.85,
         tone,
       };
     });
 
-    const projected = new Float32Array(nodeCount * 4); // sx, sy, perspective, depthAlpha
+    const projected = new Float32Array(nodeCount * 4);
 
     let width = 0;
     let height = 0;
@@ -60,7 +69,7 @@ export function AmbientNeuralGraph() {
     const resize = () => {
       const rect = container.getBoundingClientRect();
       width = Math.max(Math.floor(rect.width), 300);
-      height = Math.max(Math.floor(rect.height), 360);
+      height = Math.max(Math.floor(rect.height), 340);
       dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -81,17 +90,17 @@ export function AmbientNeuralGraph() {
     };
     window.addEventListener('resize', onResize, { passive: true });
 
-    // Responsive 3D pointer parallax
     let targetYaw = 0;
     let targetPitch = 0;
     let currentYaw = 0;
     let currentPitch = 0;
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
       const nx = e.clientX / Math.max(window.innerWidth, 1) - 0.5;
       const ny = e.clientY / Math.max(window.innerHeight, 1) - 0.5;
-      targetYaw = nx * 0.45;
-      targetPitch = ny * 0.28;
+      targetYaw = nx * 0.22;
+      targetPitch = ny * 0.14;
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
@@ -102,8 +111,9 @@ export function AmbientNeuralGraph() {
     let elapsed = 0;
 
     const renderFrame = (dt: number, timeSec: number) => {
+      const isLight = themeRef.current === 'light';
       const safeDt = Math.min(dt, 0.05);
-      const damp = 1 - Math.exp(-5.5 * safeDt);
+      const damp = 1 - Math.exp(-3.5 * safeDt);
       currentYaw += (targetYaw - currentYaw) * damp;
       currentPitch += (targetPitch - currentPitch) * damp;
 
@@ -114,16 +124,16 @@ export function AmbientNeuralGraph() {
           n.y += n.vy * safeDt;
           n.z += n.vz * safeDt;
 
-          if (n.x > 1.25 || n.x < -1.25) n.vx *= -1;
-          if (n.y > 0.72 || n.y < -0.72) n.vy *= -1;
-          if (n.z > 0.85 || n.z < -0.85) n.vz *= -1;
+          if (n.x > 1.15 || n.x < -1.15) n.vx *= -1;
+          if (n.y > 0.68 || n.y < -0.68) n.vy *= -1;
+          if (n.z > 0.75 || n.z < -0.75) n.vz *= -1;
         }
       }
 
       ctx.clearRect(0, 0, width, height);
 
-      const yaw = timeSec * 0.11 + currentYaw;
-      const pitch = Math.sin(timeSec * 0.22) * 0.06 + currentPitch;
+      const yaw = timeSec * 0.042 + currentYaw;
+      const pitch = currentPitch;
       const cosY = Math.cos(yaw);
       const sinY = Math.sin(yaw);
       const cosX = Math.cos(pitch);
@@ -131,11 +141,10 @@ export function AmbientNeuralGraph() {
 
       const cx = width * 0.5;
       const cy = height * 0.48;
-      const scaleX = width * 0.48;
-      const scaleY = height * 0.58;
-      const cameraDist = 2.35;
+      const scaleX = width * 0.46;
+      const scaleY = height * 0.54;
+      const cameraDist = 2.65;
 
-      // Project 3D coordinates into perspective screen space
       for (let i = 0; i < nodeCount; i++) {
         const n = nodes[i];
         const rx = n.x * cosY - n.z * sinY;
@@ -146,7 +155,7 @@ export function AmbientNeuralGraph() {
         const perspective = cameraDist / (cameraDist + rz + 0.95);
         const sx = cx + rx * scaleX * perspective;
         const sy = cy + ry * scaleY * perspective;
-        const depthAlpha = Math.max(0.22, Math.min(1.0, (perspective - 0.42) * 1.45));
+        const depthAlpha = Math.max(0.28, Math.min(1, (perspective - 0.42) * 1.45));
 
         const base = i * 4;
         projected[base] = sx;
@@ -155,10 +164,10 @@ export function AmbientNeuralGraph() {
         projected[base + 3] = depthAlpha;
       }
 
-      // Draw 3D synaptic connections + subtle traveling signal pulses
-      const maxDist = 0.72;
+      // Crisp 3D graph connections adapted for dark & light surfaces
+      const maxDist = 0.7;
       const maxDistSq = maxDist * maxDist;
-      let edgeCounter = 0;
+      ctx.lineWidth = 1.05;
 
       for (let i = 0; i < nodeCount; i++) {
         const a = nodes[i];
@@ -171,46 +180,32 @@ export function AmbientNeuralGraph() {
           const d2 = dx * dx + dy * dy + dz * dz;
           if (d2 > maxDistSq) continue;
 
-          edgeCounter++;
           const proximity = 1 - Math.sqrt(d2) / maxDist;
           const bBase = j * 4;
           const depth = Math.min(projected[aBase + 3], projected[bBase + 3]);
           const isAmber = a.tone === 'amber' || b.tone === 'amber';
-          const alpha = proximity * depth * (isAmber ? 0.44 : 0.3);
+          const alpha = proximity * depth * (isAmber ? 0.36 : 0.27);
 
-          if (alpha < 0.03) continue;
+          if (alpha < 0.02) continue;
 
-          ctx.lineWidth = isAmber ? 1.15 : 0.95;
-          ctx.strokeStyle = isAmber
-            ? `rgba(229, 169, 60, ${alpha.toFixed(3)})`
-            : `rgba(116, 160, 232, ${alpha.toFixed(3)})`;
-
-          const ax = projected[aBase];
-          const ay = projected[aBase + 1];
-          const bx = projected[bBase];
-          const by = projected[bBase + 1];
+          if (isLight) {
+            ctx.strokeStyle = isAmber
+              ? `rgba(184, 122, 20, ${alpha.toFixed(3)})`
+              : `rgba(46, 103, 204, ${alpha.toFixed(3)})`;
+          } else {
+            ctx.strokeStyle = isAmber
+              ? `rgba(242, 184, 72, ${alpha.toFixed(3)})`
+              : `rgba(104, 158, 245, ${alpha.toFixed(3)})`;
+          }
 
           ctx.beginPath();
-          ctx.moveTo(ax, ay);
-          ctx.lineTo(bx, by);
+          ctx.moveTo(projected[aBase], projected[aBase + 1]);
+          ctx.lineTo(projected[bBase], projected[bBase + 1]);
           ctx.stroke();
-
-          // Traveling neural impulse along selected active foreground edges
-          if (!prefersReducedMotion && edgeCounter % 7 === 0 && depth > 0.55) {
-            const t = (timeSec * 0.45 + (i * 0.17 + j * 0.11)) % 1;
-            const px = ax + (bx - ax) * t;
-            const py = ay + (by - ay) * t;
-            ctx.fillStyle = isAmber
-              ? `rgba(246, 211, 139, ${(depth * 0.85).toFixed(3)})`
-              : `rgba(164, 200, 255, ${(depth * 0.72).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(px, py, 1.7, 0, Math.PI * 2);
-            ctx.fill();
-          }
         }
       }
 
-      // Draw depth-scaled 3D nodes with soft atmospheric halo on foreground hubs
+      // Luminous atmospheric nodes
       for (let i = 0; i < nodeCount; i++) {
         const n = nodes[i];
         const base = i * 4;
@@ -220,24 +215,32 @@ export function AmbientNeuralGraph() {
         const alpha = projected[base + 3];
         const r = Math.max(1.2, n.radius * p);
 
-        if (n.tone === 'amber' && alpha > 0.45) {
-          ctx.fillStyle = `rgba(229, 169, 60, ${(alpha * 0.18).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, r * 3.1, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (n.tone === 'blue' && alpha > 0.5) {
-          ctx.fillStyle = `rgba(92, 138, 230, ${(alpha * 0.15).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, r * 2.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
         if (n.tone === 'amber') {
-          ctx.fillStyle = `rgba(240, 188, 94, ${(alpha * 0.92).toFixed(3)})`;
+          ctx.fillStyle = isLight
+            ? `rgba(184, 122, 20, ${(alpha * 0.18).toFixed(3)})`
+            : `rgba(242, 184, 72, ${(alpha * 0.24).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * 2.7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = isLight
+            ? `rgba(176, 112, 16, ${(alpha * 0.85).toFixed(3)})`
+            : `rgba(248, 202, 98, ${(alpha * 0.9).toFixed(3)})`;
         } else if (n.tone === 'blue') {
-          ctx.fillStyle = `rgba(116, 160, 236, ${(alpha * 0.85).toFixed(3)})`;
+          ctx.fillStyle = isLight
+            ? `rgba(46, 103, 204, ${(alpha * 0.16).toFixed(3)})`
+            : `rgba(96, 154, 250, ${(alpha * 0.2).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = isLight
+            ? `rgba(42, 96, 196, ${(alpha * 0.78).toFixed(3)})`
+            : `rgba(124, 174, 255, ${(alpha * 0.84).toFixed(3)})`;
         } else {
-          ctx.fillStyle = `rgba(182, 198, 224, ${(alpha * 0.62).toFixed(3)})`;
+          ctx.fillStyle = isLight
+            ? `rgba(82, 98, 122, ${(alpha * 0.52).toFixed(3)})`
+            : `rgba(196, 212, 238, ${(alpha * 0.62).toFixed(3)})`;
         }
 
         ctx.beginPath();
@@ -294,6 +297,13 @@ export function AmbientNeuralGraph() {
     };
   }, []);
 
+  // Re-render static frame immediately when theme changes under prefers-reduced-motion
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.dispatchEvent(new Event('resize'));
+    }
+  }, [theme]);
+
   return (
     <div
       ref={containerRef}
@@ -301,8 +311,7 @@ export function AmbientNeuralGraph() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
-      {/* Gentle bottom fade only so the 3D neural constellation stays crisp above */}
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07090D] to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-canvas/15 via-transparent to-canvas" />
     </div>
   );
 }

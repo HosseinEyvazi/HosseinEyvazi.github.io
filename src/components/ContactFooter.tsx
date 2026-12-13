@@ -54,19 +54,19 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
   ];
 
   return (
-    <footer id="contact" className="border-t border-[#1E2634] bg-[#090C12]">
+    <footer id="contact" className="border-t border-hairline bg-footer">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold text-[#E5A93C]">
+            <p className="text-xs font-semibold text-accent">
               {UI_COPY.sections.contactIndex[locale]}
             </p>
-            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[#E6ECF5] sm:text-3xl text-balance-heading">
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl text-balance-heading">
               {UI_COPY.sections.contactHeading[locale]}
             </h2>
 
             <div className="mt-5 flex items-center gap-3.5">
-              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#2B3547] bg-[#0E1219]">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-hairline-strong bg-surface-active">
                 {!avatarError ? (
                   <img
                     src={PORTRAIT_URL}
@@ -76,20 +76,20 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
                     className="h-full w-full object-cover object-top"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center font-display text-sm font-semibold text-[#E5A93C]">
+                  <div className="flex h-full w-full items-center justify-center font-display text-sm font-semibold text-accent">
                     HE
                   </div>
                 )}
               </div>
-              <p className="text-sm text-[#98A4B8]">
-                <span className="block font-medium text-[#E6ECF5]">{PROFILE.name[locale]}</span>
+              <p className="text-sm text-ink-muted">
+                <span className="block font-medium text-ink">{PROFILE.name[locale]}</span>
                 <span>
-                  {PROFILE.location[locale]} · GitHub{' '}
+                  {PROFILE.location[locale]} · {PROFILE.militaryService[locale]} · GitHub{' '}
                   <a
                     href={PROFILE.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#C7D2E4] underline-offset-4 hover:text-[#E5A93C] hover:underline"
+                    className="text-ink-body underline-offset-4 hover:text-accent hover:underline"
                   >
                     @{PROFILE.githubHandle}
                   </a>
@@ -101,7 +101,7 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
               <a
                 href={CV_PDF_URL}
                 download={CV_DOWNLOAD_FILENAME}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#E5A93C] px-4 py-2.5 text-xs font-semibold text-[#07090D] transition-colors hover:bg-[#F0BC5E] whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover whitespace-nowrap"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>{UI_COPY.hero.downloadCvPdf[locale]}</span>
@@ -111,15 +111,25 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E2634] bg-[#0E1219] px-4 py-2.5 text-xs font-medium text-[#E6ECF5] transition-colors hover:border-[#2B3547] hover:bg-[#141A24] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover whitespace-nowrap"
               >
                 <span>{UI_COPY.hero.viewGithub[locale]}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
+
+              <a
+                href={PROFILE.scholarUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-hairline-strong hover:bg-surface-hover whitespace-nowrap"
+              >
+                <span>{UI_COPY.hero.viewScholar[locale]}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
-          <div className="divide-y divide-[#1E2634] rounded-2xl border border-[#1E2634] bg-[#0E1219] lg:col-span-6">
+          <div className="divide-y divide-hairline rounded-2xl border border-hairline bg-surface lg:col-span-6">
             {contacts.map((item) => {
               const isCopied = copiedKey === item.key;
               return (
@@ -128,11 +138,11 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
                   className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs text-[#98A4B8]">{item.label}</p>
+                    <p className="text-xs text-ink-muted">{item.label}</p>
                     <a
                       href={item.href}
                       dir="ltr"
-                      className="mt-0.5 block truncate font-mono text-sm text-[#E6ECF5] transition-colors hover:text-[#E5A93C]"
+                      className="mt-0.5 block truncate font-mono text-sm text-ink transition-colors hover:text-accent"
                     >
                       {item.value}
                     </a>
@@ -141,10 +151,10 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
                   <button
                     type="button"
                     onClick={() => handleCopy(item.key, item.value)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E2634] px-3 py-1.5 text-xs font-medium text-[#C7D2E4] transition-colors hover:border-[#2B3547] hover:bg-[#141A24] hover:text-[#E6ECF5] whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-hairline px-3 py-1.5 text-xs font-medium text-ink-body transition-colors hover:border-hairline-strong hover:bg-surface-hover hover:text-ink whitespace-nowrap shrink-0"
                   >
                     {isCopied ? (
-                      <Check className="h-3.5 w-3.5 text-[#E5A93C]" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
@@ -157,14 +167,14 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
         </div>
 
         {/* Quiet footer bottom row */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#1E2634] pt-8 sm:flex-row sm:items-center">
-          <p className="text-xs text-[#68758A]">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-8 sm:flex-row sm:items-center">
+          <p className="text-xs text-ink-subtle">
             © {new Date().getFullYear()} {PROFILE.name[locale]} · HosseinEyvazi.github.io
           </p>
 
           <div
             dir="ltr"
-            className="inline-flex items-center rounded-lg border border-[#1E2634] bg-[#0E1219] p-1"
+            className="inline-flex items-center rounded-lg border border-hairline bg-surface p-1"
             role="group"
             aria-label="Language switch"
           >
@@ -172,7 +182,7 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
               type="button"
               onClick={() => onLocaleChange('en')}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
-                locale === 'en' ? 'bg-[#1A2230] text-[#E6ECF5]' : 'text-[#98A4B8] hover:text-[#E6ECF5]'
+                locale === 'en' ? 'bg-surface-active text-ink' : 'text-ink-muted hover:text-ink'
               }`}
             >
               English
@@ -181,7 +191,7 @@ export function ContactFooter({ locale, onLocaleChange, onNotify }: ContactFoote
               type="button"
               onClick={() => onLocaleChange('fa')}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
-                locale === 'fa' ? 'bg-[#1A2230] text-[#E6ECF5]' : 'text-[#98A4B8] hover:text-[#E6ECF5]'
+                locale === 'fa' ? 'bg-surface-active text-ink' : 'text-ink-muted hover:text-ink'
               }`}
             >
               فارسی
