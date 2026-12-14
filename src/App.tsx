@@ -15,7 +15,7 @@ import {
 } from './data/resumeData';
 import { Navbar, Theme } from './components/Navbar';
 import { AmbientNeuralGraph } from './components/AmbientNeuralGraph';
-import { TiltCard } from './components/TiltCard';
+import { Portrait3DCanvas } from './components/Portrait3DCanvas';
 import { PublicationsSection } from './components/PublicationsSection';
 import { CareerAndSkillsSection } from './components/CareerAndSkillsSection';
 import { ContactFooter } from './components/ContactFooter';
@@ -47,7 +47,6 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const [toast, setToast] = useState<string | null>(null);
-  const [portraitError, setPortraitError] = useState<boolean>(false);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -221,56 +220,21 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right column: Large framed studio portrait with subtle 3D parallax tilt + sheen */}
+              {/* Right column: Three.js 3D Sculpted Studio Portrait */}
               <div className="lg:col-span-5">
-                <TiltCard
-                  maxTilt={6.5}
-                  sheenOpacity={theme === 'dark' ? 0.16 : 0.12}
-                  className="h-full rounded-2xl"
-                >
-                  <figure
-                    className={`relative h-full min-h-[380px] sm:min-h-[440px] lg:min-h-[470px] w-full overflow-hidden rounded-2xl border border-hairline-strong ${
-                      theme === 'dark'
-                        ? 'bg-[radial-gradient(ellipse_at_50%_26%,_#1E283B_0%,_#101622_56%,_#090C12_100%)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)]'
-                        : 'bg-[radial-gradient(ellipse_at_50%_26%,_#EEF2F8_0%,_#DCE4F0_58%,_#C9D5E6_100%)] shadow-[0_24px_56px_-28px_rgba(15,23,36,0.28)]'
-                    }`}
-                  >
-                    {!portraitError ? (
-                      <img
-                        src={PORTRAIT_URL}
-                        alt={
-                          locale === 'fa'
-                            ? 'پرتره حسین عیوضی، دانشمند داده و پژوهشگر هوش مصنوعی'
-                            : 'Portrait of Hossein Eyvazi, Data Scientist and AI/ML Researcher'
-                        }
-                        referrerPolicy="no-referrer"
-                        onError={() => setPortraitError(true)}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      <div className="flex h-full min-h-[380px] w-full flex-col items-center justify-center bg-surface p-8 text-center">
-                        <span className="font-display text-4xl font-semibold tracking-tight text-accent">
-                          HE
-                        </span>
-                        <span className="mt-2 text-sm text-ink-muted">{PROFILE.name[locale]}</span>
-                      </div>
-                    )}
-
-                    <figcaption
-                      style={{ transform: 'translateZ(20px)' }}
-                      className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07090D]/90 via-[#07090D]/50 to-transparent px-5 pb-5 pt-16"
-                    >
-                      <p className="text-xs font-medium text-[#E6ECF5]">
-                        {locale === 'fa'
-                          ? 'کارشناسی ارشد داده‌کاوی · دانشگاه تربیت مدرس'
-                          : 'MSc Data Mining · Tarbiat Modares University'}
-                      </p>
-                      <p className="mt-0.5 text-xs text-[#C7D2E4]">
-                        {PROFILE.location[locale]} · @{PROFILE.githubHandle}
-                      </p>
-                    </figcaption>
-                  </figure>
-                </TiltCard>
+                <Portrait3DCanvas
+                  src={PORTRAIT_URL}
+                  alt={
+                    locale === 'fa'
+                      ? 'پرتره سه‌بعدی حسین عیوضی، دانشمند داده و پژوهشگر هوش مصنوعی'
+                      : '3D Portrait of Hossein Eyvazi, Data Scientist and AI/ML Researcher'
+                  }
+                  locale={locale}
+                  theme={theme}
+                  name={PROFILE.name[locale]}
+                  location={PROFILE.location[locale]}
+                  githubHandle={PROFILE.githubHandle}
+                />
               </div>
             </div>
           </div>
