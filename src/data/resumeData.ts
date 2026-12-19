@@ -715,7 +715,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'mydigipay',
     organization: { en: 'MyDigiPay', fa: 'دیجی‌پی (MyDigiPay)' },
-    role: { en: 'Test Automation Engineer', fa: 'مهندس اتوماسیون تست' },
+    role: { en: 'AI Test Engineer', fa: 'مهندس تست هوش مصنوعی' },
     period: { en: 'Jul 2024 – Feb 2026', fa: 'تیر ۱۴۰۳ – بهمن ۱۴۰۴' },
     location: { en: 'Tehran, Iran', fa: 'تهران، ایران' },
     category: 'industry',
